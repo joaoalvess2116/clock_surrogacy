@@ -1,10 +1,3 @@
-"""Leave one intervention out.
-
-O rótulo do relógio de mortalidade é o Expected_Hazard.log10 publicado,
-sem ser reconstruído em cada fold. Cada rótulo vem da curva de sobrevivência
-do grupo da própria amostra (espécie, estirpe, sexo e intervenção), e as
-amostras da família F e das que partilham componente com ela já saem do treino.
-"""
 import numpy as np
 import pandas as pd
 

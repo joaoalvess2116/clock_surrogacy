@@ -3,14 +3,11 @@ import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 from pathlib import Path
+
 path = Path(__file__).resolve().parents[2]
 
 
 def tage_LODO(prediction_table, output_path):
-
-# Porque os controlos do GSE não estavam atualizados, para poupar tempo de fazer as predições de novo:
-    tabela = pd.read_csv((path / "results" / "table_Zenodo_complete.csv"), usecols=["Sample", "Estimate.Lifespan.99.9th_percentile"])
-    prediction_table = prediction_table.drop(columns="Estimate.Lifespan.99.9th_percentile").merge(tabela, on="Sample", how="left")
 
     values = []
 
@@ -158,10 +155,6 @@ def tage_LODO(prediction_table, output_path):
 
 def tage_LOIO(prediction_table, output_path):
 
-# Porque os controlos do GSE não estavam atualizados, para poupar tempo de fazer as predições de novo:
-    tabela = pd.read_csv((path / "results" / "table_Zenodo_complete.csv"), usecols=["Sample", "Estimate.Lifespan.99.9th_percentile"])
-    prediction_table = prediction_table.drop(columns="Estimate.Lifespan.99.9th_percentile").merge(tabela, on="Sample", how="left")
-
     values = []
 
     special_strain_dict = {
@@ -303,7 +296,3 @@ def tage_LOIO(prediction_table, output_path):
         Path(output_path) / "family_mean_LOIO.csv",
         index=False
     )
-
-
-    
-
