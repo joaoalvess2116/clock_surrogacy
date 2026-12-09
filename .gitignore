@@ -1,0 +1,27 @@
+data/raw/
+data/processed/
+*.h5
+*.h5ad
+*.rds
+*.csv.gz
+*.xlsx
+
+data/raw/
+results/
+
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# System
+.DS_Store
+Thumbs.db
