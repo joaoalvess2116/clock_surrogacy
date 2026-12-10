@@ -1,3 +1,10 @@
+"""Leave one intervention out.
+
+The mortality clock label is the published Expected_Hazard.log10 and is not rebuilt in each fold.
+Each label comes from the survival curve of the sample's own group (species, strain, sex and
+intervention), and the samples of family F and of the families that share a component with it
+are removed from training.
+"""
 import numpy as np
 import pandas as pd
 

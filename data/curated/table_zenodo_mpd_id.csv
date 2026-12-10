@@ -1,4 +1,4 @@
-zenodo_id,mpd_id,id,Notas
+zenodo_id,mpd_id,id,Notes
 17-DMAG; 30ppm,DMAG,DMAG,
 Minocycline; 300ppm,Min,Min,
 Mito Q; 100ppm,MitoQ,MitoQ,
@@ -13,7 +13,7 @@ MIF098; 240ppm,MIF098,MIF098,
 Captopril; 180ppm,Capt,Capt,
 L-Leucine; 40000ppm,Leu,Leu,
 PB125; 100ppm,PB125,PB125,
-Middle-aged Rapamycin;  14.7ppm & Acarbose; 1000ppm,RaAc_16,RaAc_16m,"Existem dois espaços entre "";  14.7ppm"""
+Middle-aged Rapamycin;  14.7ppm & Acarbose; 1000ppm,RaAc_16,RaAc_16m,"Two spaces after the semicolon before 14.7ppm, as in the Zenodo annotation"
 Rapamycin;  14.7ppm & Acarbose; 1000ppm,RaAc_9,RaAc_9m,
 Sulindac; 5ppm,Sul,Sul,
 Syringaresinol; 300ppm,Syr,Syr,

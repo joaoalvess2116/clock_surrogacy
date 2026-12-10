@@ -1,14 +1,13 @@
+# Data and results (raw data come from Zenodo; results/ is written by the code)
 data/raw/
 data/processed/
+results/*
+!results/.gitkeep
 *.h5
 *.h5ad
 *.rds
 *.csv.gz
 *.xlsx
-
-data/raw/
-results/
-
 
 # Python
 __pycache__/

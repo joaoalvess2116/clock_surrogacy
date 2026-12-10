@@ -73,7 +73,7 @@ def clock_mortality_hyperparameters_LODO(sample_table, exprs, folds, output_path
             pipeline,
             grid,
             cv=GroupKFold(n_splits=5),
-            scoring={"r2": "r2", "nao_conv": did_not_converge},
+            scoring={"r2": "r2", "no_convergence": did_not_converge},
             refit="r2",
             n_jobs=int(os.environ.get("SLURM_CPUS_PER_TASK", 1))
         )
@@ -196,7 +196,7 @@ def clock_mortality_hyperparameters_LOIO(sample_table, exprs, folds, output_path
             pipeline,
             grid,
             cv=GroupKFold(n_splits=5),
-            scoring={"r2": "r2", "nao_conv": did_not_converge},
+            scoring={"r2": "r2", "no_convergence": did_not_converge},
             refit="r2",
             n_jobs=int(os.environ.get("SLURM_CPUS_PER_TASK", 1))
         )
@@ -303,13 +303,13 @@ def clock_chronoage_hyperparameters_LODO(sample_table, exprs, folds, output_path
 
         X_train = exprs[sample_table["Sample"].iloc[train_idx]].T
 
-        y_train = sample_table["Age.days"].iloc[train_idx]
+        y_train = sample_table["Age_centered"].iloc[train_idx]
 
         search = GridSearchCV(
             pipeline,
             grid,
             cv=GroupKFold(n_splits=5),
-            scoring={"r2": "r2", "nao_conv": did_not_converge},
+            scoring={"r2": "r2", "no_convergence": did_not_converge},
             refit="r2",
             n_jobs=int(os.environ.get("SLURM_CPUS_PER_TASK", 1))
         )

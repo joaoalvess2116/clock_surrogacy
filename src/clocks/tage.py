@@ -9,6 +9,11 @@ path = Path(__file__).resolve().parents[2]
 
 def tage_LODO(prediction_table, output_path):
 
+    # Lifespan comes from table_Zenodo_complete.csv and not from the prediction file, so that
+    # predictions made before a metadata fix (the GSE149029 controls) give the same result.
+    lifespan_table = pd.read_csv(path / "results" / "table_Zenodo_complete.csv", usecols=["Sample", "Estimate.Lifespan.99.9th_percentile"])
+    prediction_table = prediction_table.drop(columns="Estimate.Lifespan.99.9th_percentile").merge(lifespan_table, on="Sample", how="left")
+
     values = []
 
     special_strain_dict = {
@@ -154,6 +159,11 @@ def tage_LODO(prediction_table, output_path):
 
 
 def tage_LOIO(prediction_table, output_path):
+
+    # Lifespan comes from table_Zenodo_complete.csv and not from the prediction file, so that
+    # predictions made before a metadata fix (the GSE149029 controls) give the same result.
+    lifespan_table = pd.read_csv(path / "results" / "table_Zenodo_complete.csv", usecols=["Sample", "Estimate.Lifespan.99.9th_percentile"])
+    prediction_table = prediction_table.drop(columns="Estimate.Lifespan.99.9th_percentile").merge(lifespan_table, on="Sample", how="left")
 
     values = []
 

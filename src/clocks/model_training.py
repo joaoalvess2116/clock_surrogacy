@@ -88,7 +88,7 @@ def transcriptomic_clock_mortality_LOIO(sample_table, exprs, folds, hyperparamet
 
     non_convergence = {}
 
-    resultados = []
+    all_predictions = []
 
     class GeneFilter(BaseEstimator, TransformerMixin):
 
@@ -132,13 +132,13 @@ def transcriptomic_clock_mortality_LOIO(sample_table, exprs, folds, hyperparamet
 
         y_pred = pipeline.predict(X_test)
 
-        par = sample_table.iloc[test_idx].copy()
-        par["LOIO_Dataset"] = dataset
-        par["LOIO_Family"] = family
-        par["Predicted_Expected_Hazard"] = y_pred
-        resultados.append(par)
+        fold_predictions = sample_table.iloc[test_idx].copy()
+        fold_predictions["LOIO_Dataset"] = dataset
+        fold_predictions["LOIO_Family"] = family
+        fold_predictions["Predicted_Expected_Hazard"] = y_pred
+        all_predictions.append(fold_predictions)
 
-    predictions = pd.concat(resultados, ignore_index=True)
+    predictions = pd.concat(all_predictions, ignore_index=True)
 
     predictions.to_csv(output_path / "predictions_mortality_LOIO.csv", index=False, encoding = "utf-8")
 
@@ -202,7 +202,7 @@ def transcriptomic_clock_chronological_LODO(sample_table, exprs, folds, hyperpar
         X_train = exprs[predictions["Sample"].iloc[train_idx]].T
         X_test = exprs[predictions["Sample"].iloc[test_idx]].T
 
-        y_train = predictions["Age.days"].iloc[train_idx]
+        y_train = predictions["Age_centered"].iloc[train_idx]
 
         with warnings.catch_warnings(record=True) as caught_warnings:
             warnings.simplefilter("always", ConvergenceWarning)
