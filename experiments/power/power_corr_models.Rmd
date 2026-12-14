@@ -80,7 +80,7 @@ for (scenario in names(nint_values)) {
   
   nint <- nint_values[scenario]
   
-  potencia <- data.frame(
+  power <- data.frame(
     Intervention = paste0("Drug_", 1:nint),
     Lifespan_Effect = numeric(nint),
     Chronological_Effect = numeric(nint),
@@ -91,7 +91,7 @@ for (scenario in names(nint_values)) {
     
     delta_corr_values <- replicate(10000, {
       effects <- simulated_data(target)
-      df <- potencia
+      df <- power
       df[, 2:4] <- effects
       corr(df)
     })
