@@ -20,6 +20,7 @@ venv/
 .Rhistory
 .RData
 .Rproj.user/
+.here
 
 # System
 .DS_Store
