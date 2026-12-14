@@ -162,6 +162,6 @@ results
 
 ```{r}
 write.csv(results,
-          here("results","potencia_lodo_loio.csv"),
+          here("results","power_lodo_loio.csv"),
           row.names = FALSE)
 ```

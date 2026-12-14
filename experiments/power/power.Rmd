@@ -1,18 +1,14 @@
-## #1 Load Packages
-
-```{r}
-library(here)
-```
-
-## #2 Set seed and Import Data
+## #1 Set Seed
 
 ```{r}
 set.seed(123)
 ```
 
+## #2 Load Packages
+
 ```{r}
-data <- read.csv(here("results","drug_effects.csv"))
-R <- data$Correlation[1]
+library(MASS)
+library(here)
 ```
 
 ## #3 Choose Scenarios
@@ -25,22 +21,23 @@ names(nint_values) = c("ITP Only", "Pessimistic Scenario", "Real")
 ## #4 Simulated Effect Data Function
 
 ```{r}
-simulated_data <- function(target_corr=0, noise_mean = 0, noise_sd = 0.3, deltaR = R) {
+simulated_data <- function(target_corr=0, noise_mean = 0, noise_sd = 0.3) {
 
   cor_matrix <- matrix(
     c(
       1,   target_corr, target_corr,
-      target_corr, 1,   deltaR,
-      target_corr, deltaR, 1
+      target_corr, 1,   0.7,
+      target_corr, 0.7, 1
     ),
     nrow = 3,
     byrow = TRUE
   )
   
-  R <- chol(cor_matrix)
-  Z <- matrix(rnorm(nint * 3), nrow = nint, ncol = 3)
-  
-  effects <- Z %*% R
+  effects <- MASS::mvrnorm(
+    n = nint,
+    mu = c(0, 0, 0),
+    Sigma = cor_matrix
+  )
   
   #Add Noise to Data
   noise1 = rnorm(nint, mean = noise_mean, sd = noise_sd)
@@ -69,10 +66,10 @@ corr <- function(df, met="pearson") {
 }
 ```
 
-## #6 Simulate 10000 Times
+## #6 Simulate 1000 Times
 
 ```{r}
-target_corr_values <- c(0, 0.3, 0.6)
+target_corr_values <- c(0, 0.3, 0.6, 0.9)
 
 results <- data.frame()
 
@@ -89,7 +86,7 @@ for (scenario in names(nint_values)) {
   
   for (target in target_corr_values) {
     
-    delta_corr_values <- replicate(10000, {
+    delta_corr_values <- replicate(1000, {
       effects <- simulated_data(target)
       df <- potencia
       df[, 2:4] <- effects
@@ -101,12 +98,9 @@ for (scenario in names(nint_values)) {
       nint = nint,
       target_corr = target,
       Mean_DeltaR = mean(delta_corr_values),
-      Percentile_RangeCI95 =
+      Percentile_Range =
         quantile(delta_corr_values, 0.975) -
-        quantile(delta_corr_values, 0.025),
-      Percentile_RangeCI90 =
-        quantile(delta_corr_values, 0.95) -
-        quantile(delta_corr_values, 0.05)
+        quantile(delta_corr_values, 0.025)
     ))
   }
 }
@@ -117,5 +111,5 @@ results
 ## #7 Export File
 
 ```{r}
-write.csv(results, here("results","potencia_results_corr_modelos.csv"), row.names = FALSE)
+write.csv(results, here("results","power_results.csv"), row.names = FALSE)
 ```
