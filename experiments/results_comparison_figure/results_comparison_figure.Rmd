@@ -101,7 +101,7 @@ graph
 
 ```{r}
 ggsave(
-  here("results", "published_vs_study.png"),
+  here("results", "published_vs_study.pdf"),
   graph,
   width = 7,
   height = 5,
