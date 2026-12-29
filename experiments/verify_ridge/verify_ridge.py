@@ -10,7 +10,7 @@ from sklearn.preprocessing import StandardScaler
 
 from clocks.lodo import lodo_splits
 from clocks.loio import loio_splits
-from clocks.training_data import center_data, clean_samples
+from clocks.training_data import center_data, clean_samples, center_data_chronological, clean_samples_chronological
 
 DATA = "/projects/F202608830CPCAA0/data/"
 
@@ -85,6 +85,9 @@ table = pd.read_csv(f"{DATA}table_Zenodo_complete.csv")
 table_c, exprs_c = center_data(table, exprs)
 train, test = clean_samples(table_c)
 
+table_chronological, exprs_chronological = center_data_chronological(table, exprs)
+train_chronological, test_chronological = clean_samples(table_chronological)
+
 
 #LODO mortality
 splits = lodo_splits(test, train)
@@ -107,10 +110,10 @@ compare_models(
 
 
 #LODO chronological
-splits = lodo_splits(test, train)
+splits = lodo_splits(test_chronological, train_chronological)
 
 compare_models(
-    test, exprs_c, splits,
+    test_chronological, exprs_chronological, splits,
     "Age_centered",
     "ridge_vs_elasticnet_LODO_chronoage.csv"
 )
