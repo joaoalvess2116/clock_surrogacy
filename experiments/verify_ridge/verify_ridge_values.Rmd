@@ -47,9 +47,9 @@ results_chronological = data.frame(
 ## #4 Export Results
 
 ```{r}
-write.csv(results_lodo, here("results_lodo","ridge_vs_elasticnet_values_lodo.csv"), row.names = FALSE)
+write.csv(results_lodo, here("results","ridge_vs_elasticnet_values_lodo.csv"), row.names = FALSE)
 
-write.csv(results_loio, here("results_loio","ridge_vs_elasticnet_values_loio.csv"), row.names = FALSE)
+write.csv(results_loio, here("results","ridge_vs_elasticnet_values_loio.csv"), row.names = FALSE)
 
-write.csv(results_chronological, here("results_chronological","ridge_vs_elasticnet_values_chronological.csv"), row.names = FALSE)
+write.csv(results_chronological, here("results","ridge_vs_elasticnet_values_chronological.csv"), row.names = FALSE)
 ```
