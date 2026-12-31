@@ -1,8 +1,4 @@
 numpy
 pandas
 scikit-learn
-scipy
 statsmodels
-lifelines
-matplotlib
-jupyter
