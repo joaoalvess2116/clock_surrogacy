@@ -7,16 +7,13 @@ from clocks.model_training import transcriptomic_clock_mortality_LOIO
 
 
 # Load data
-exprs = pd.read_csv(
-    "/data/home/joao.alves21/storage/data/Expression_data_absolute_rodents_Scaled.csv",
+exprs = pd.read_csv(data / "Expression_data_absolute_rodents_Scaled.csv",
     index_col=0
 )
 
-sample_table = pd.read_csv(
-    "/data/home/joao.alves21/storage/data/table_Zenodo_complete.csv"
-)
+sample_table = pd.read_csv(results / "table_Zenodo_complete.csv")
 
-hyperparameters = pd.read_csv("/data/home/joao.alves21/storage/results/hyperparameters_mortality_LOIO.csv")
+hyperparameters = pd.read_csv(results / "hyperparameters_chronoage_LODO.csv")
 
 
 # Prepare data
@@ -36,6 +33,6 @@ predictions = transcriptomic_clock_mortality_LOIO(
     centered_exprs,
     folds,
     hyperparameters,
-    "/data/home/joao.alves21/storage/results",
+    results,
 )
 

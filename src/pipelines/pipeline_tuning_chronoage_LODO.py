@@ -7,14 +7,11 @@ from clocks.hyperparameter_tuning import clock_chronoage_hyperparameters_LODO
 
 
 # Load data
-exprs = pd.read_csv(
-    "/data/home/joao.alves21/storage/data/Expression_data_absolute_rodents_Scaled.csv",
+exprs = pd.read_csv(data / "Expression_data_absolute_rodents_Scaled.csv",
     index_col=0
 )
 
-sample_table = pd.read_csv(
-    "/data/home/joao.alves21/storage/data/table_Zenodo_complete.csv"
-)
+sample_table = pd.read_csv(results / "table_Zenodo_complete.csv")
 
 # Prepare data
 centered_sample_table, centered_exprs = center_data_chronological(sample_table, exprs)
@@ -29,6 +26,6 @@ df = clock_chronoage_hyperparameters_LODO(
     test_samples,
     centered_exprs,
     folds,
-    "/data/home/joao.alves21/storage/results",
+    results,
 )
 
