@@ -5,6 +5,9 @@ from clocks.training_data import center_data, clean_samples
 from clocks.loio import loio_splits
 from clocks.model_training import transcriptomic_clock_mortality_LOIO
 
+results = Path(__file__).resolve().parents[2] / "results"
+
+data = Path(__file__).resolve().parents[2] / "data" / "raw"
 
 # Load data
 exprs = pd.read_csv(data / "Expression_data_absolute_rodents_Scaled.csv",

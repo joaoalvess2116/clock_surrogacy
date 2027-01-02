@@ -5,6 +5,9 @@ from clocks.training_data import center_data, clean_samples
 from clocks.lodo import lodo_splits
 from clocks.hyperparameter_tuning import clock_mortality_hyperparameters_LODO
 
+results = Path(__file__).resolve().parents[2] / "results"
+
+data = Path(__file__).resolve().parents[2] / "data" / "raw"
 
 # Load data
 exprs = pd.read_csv(data / "Expression_data_absolute_rodents_Scaled.csv",

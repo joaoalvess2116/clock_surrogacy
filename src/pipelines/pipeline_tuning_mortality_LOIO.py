@@ -6,6 +6,9 @@ from clocks.loio import loio_splits
 from clocks.lodo import lodo_splits
 from clocks.hyperparameter_tuning import clock_mortality_hyperparameters_LOIO
 
+results = Path(__file__).resolve().parents[2] / "results"
+
+data = Path(__file__).resolve().parents[2] / "data" / "raw"
 
 # Load data
 exprs = pd.read_csv(data / "Expression_data_absolute_rodents_Scaled.csv",
