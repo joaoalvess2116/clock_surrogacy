@@ -160,7 +160,9 @@ The repository includes curated datasets and metadata required for the analyses 
 
 Curated datasets can be found in `data/curated/` and include `interventions_families_components.csv` and `table_zenodo_mpd_id.csv`.
 
-Raw datasets are not included in the repository. They must be obtained separately and placed in `data/raw/`. To replicate this study, the necessary datasets are `Data_annotation_absolute_rodents.xlsx` and `Expression_data_absolute_rodents_Scaled.csv`, which can be downloaded from https://doi.org/10.5281/zenodo.18763485.
+Raw datasets are not included in the repository. They must be obtained separately and placed in `data/raw/`. To replicate this study, the necessary datasets are `Data_annotation_absolute_rodents.xlsx` and `Expression_data_absolute_rodents_Scaled.csv`, which can be downloaded from https://doi.org/10.5281/zenodo.22166800.
+
+To replicate the original study, the original files containing the models are needed. These are `EN_Chronoage_Mouse_Multitissue_scaleddiff.pkl`,`EN_Chronoage_Rodents_Liver_scaleddiff.pkl`, `EN_Chronoage_Rodents_Multitissue_scaleddiff.pkl`, `EN_Mortality_Mouse_Multitissue_scaled diff.pkl`, `EN_Mortality_Rodents_Liver_scaleddiff.pkl` and `EN_Mortality_Rodents_Multitissue_scaled diff.pkl`, also found in https://doi.org/10.5281/zenodo.22166800.
 
 ### 3.4. Reproducing the Analyses
 
@@ -176,7 +178,7 @@ This section describes the purpose of the scripts and notebooks included in the 
 
 ### 4.1. Source Code
 
-The Python source code is divided into two main components: `src/clocks/`, which contains the core functions used throughout the analyses, and `src/pipelines/`, which contains the executable scripts that combine these functions into specific workflows.
+The Python source code is divided into two main components: `src/clocks/`, which contains the core functions used throughout the analyses, and `src/pipelines/`, which contains the executable scripts that combine these functions into specific workflows and should be run with `PYTHONPATH=src`.
 
 **Core Modules (`src/clocks/`)**
 
@@ -281,7 +283,7 @@ The following steps describe the recommended execution order for reproducing the
 
 Run:
 
-`experiments/preprocessing/metadata_preprocessing_full.Rmd`
+`experiments/preprocessing/metadata_preprocessing_full.Rmd` and `experiments/preprocessing/metadata_preprocessing.Rmd`
 
 *Input*
 
@@ -290,8 +292,7 @@ Run:
 *Output*
 
 `results/table_Zenodo_full.csv`
-
-*Note*: `experiments/preprocessing/metadata_preprocessing.Rmd` is not used in this workflow, as the current analysis uses the full dataset (all samples, not only ITP samples).
+`results/table_Zenodo_complete.csv`
 
 **Step 2 — Intervention classification**
 
